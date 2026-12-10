@@ -109,30 +109,30 @@ export const INITIAL_PORTFOLIO_CONTENT: PortfolioContent = {
       'Exploring electrical fundamentals, electronic circuits, and practical engineering step by step.',
     aboutHeadline: 'Curious about how electrical systems work, and eager to build on every concept.',
     aboutStory:
-      'Hi, I am Diwaker, a Diploma student in Electrical and Electronics Engineering (EEE). I have always been curious about how electrical and electronic systems power the technology around us every day. Right now, I am focused on building a solid understanding of core engineering subjects—from basic circuits and electrical machines to foundational electronics—while looking for opportunities to explore practical applications in the lab and improve my technical knowledge one step at a time.',
+      'Hi, I am Diwaker, a Diploma student in Electrical and Electronics Engineering (EEE) at Audisankara College of Engineering and Technology in Gudur, Andhra Pradesh, India. I have always been curious about how electrical and electronic systems power the technology around us every day. Right now, I am focused on building a solid understanding of core engineering subjects—from basic circuits and electrical machines to foundational electronics—while looking for opportunities to explore practical applications in the lab and improve my technical knowledge one step at a time.',
     aboutStoryIsPlaceholder: false,
-    photoUrl: null,
-    photoPlaceholderLabel: 'Diwaker — Real Photograph Placeholder',
+    photoUrl: `${import.meta.env.BASE_URL}diwaker-photo.jpg`,
+    photoPlaceholderLabel: 'Diwaker',
     specs: [
       {
-        label: 'Academic Track',
-        value: 'Diploma in Electrical & Electronics Engineering (EEE)',
+        label: 'Name',
+        value: 'Diwaker',
         isPlaceholder: false,
       },
       {
-        label: 'Current Stage',
-        value: 'Building core electrical & electronics foundations',
+        label: 'Branch',
+        value: 'Diploma in Electrical and Electronics Engineering (EEE)',
         isPlaceholder: false,
       },
       {
         label: 'Institution',
-        value: '[Editable Placeholder: Add Polytechnic / Institute Name]',
-        isPlaceholder: true,
+        value: 'Audisankara College of Engineering and Technology',
+        isPlaceholder: false,
       },
       {
         label: 'Location',
-        value: '[Editable Placeholder: Add City / Region]',
-        isPlaceholder: true,
+        value: 'Gudur, Andhra Pradesh, India',
+        isPlaceholder: false,
       },
     ],
   },
@@ -141,8 +141,8 @@ export const INITIAL_PORTFOLIO_CONTENT: PortfolioContent = {
     {
       id: 'journey-eee-diploma',
       period: 'Current',
-      title: 'Diploma in Electrical & Electronics Engineering (EEE)',
-      organization: 'Engineering Diploma Track',
+      title: 'Diploma in Electrical and Electronics Engineering (EEE)',
+      organization: 'Audisankara College of Engineering and Technology · Gudur, Andhra Pradesh, India',
       description:
         'Currently pursuing my diploma in Electrical and Electronics Engineering, focusing on understanding core theory, circuit principles, and safe laboratory habits.',
       category: 'Education',

@@ -87,10 +87,13 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "0115b4af94dbde216ec8e09f492fc3e9"
   }, {
     "url": "index.html",
-    "revision": "076a915819b318dedad8c78afacd0092"
+    "revision": "382dba38062be991c0e77c25d247a463"
   }, {
     "url": "icon.svg",
     "revision": "39f35784cf1df203bdafea4c3d4dd243"
+  }, {
+    "url": "diwaker-photo.jpg",
+    "revision": "c5beb08801a50d10d536d8d150bf3431"
   }, {
     "url": "apple-touch-icon.png",
     "revision": "ddfd0d3465bed96e69ad8ac08ff4d4a9"
@@ -98,10 +101,10 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "assets/workbox-window.prod.es5-Bd17z0YL.js",
     "revision": null
   }, {
-    "url": "assets/web-Be1gZXqP.js",
+    "url": "assets/web-Dn0Rh7T1.js",
     "revision": null
   }, {
-    "url": "assets/web-BRxiB5a5.js",
+    "url": "assets/web-D8r8gkVH.js",
     "revision": null
   }, {
     "url": "assets/plus-jakarta-sans-vietnamese-700-normal-CV6qDkkj.woff2",
@@ -305,13 +308,13 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "assets/jetbrains-mono-cyrillic-400-normal-BEIGL1Tu.woff2",
     "revision": null
   }, {
-    "url": "assets/index-DpNL2OKS.css",
+    "url": "assets/index-CXaWbmLT.css",
     "revision": null
   }, {
-    "url": "assets/index-DPiK-F10.js",
+    "url": "assets/index-CXVx0rhu.js",
     "revision": null
   }, {
-    "url": "assets/HeroReactorCanvas-hZiW_aWa.js",
+    "url": "assets/HeroReactorCanvas-isVzb_hz.js",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",
@@ -333,7 +336,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "60fee95bc3083a4bb30c49cd628dc511"
   }], {});
   workbox.cleanupOutdatedCaches();
-  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
+  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("/index.html"), {
     denylist: [/^\/api\//]
   }));
 

@@ -19,10 +19,25 @@ import App from './App.tsx';
 import './index.css';
 
 if (!Capacitor.isNativePlatform() && 'serviceWorker' in navigator) {
+  const expectedScope = new URL(import.meta.env.BASE_URL, window.location.origin).href;
+
+  void navigator.serviceWorker
+    .getRegistrations()
+    .then((registrations) => {
+      for (const reg of registrations) {
+        if (reg.scope !== expectedScope) {
+          void reg.unregister();
+        }
+      }
+    })
+    .catch(() => {});
+
   registerSW({
     immediate: true,
-    onOfflineReady() {
-      // Cached assets ready for offline playback
+    onRegisteredSW(_swUrl, registration) {
+      if (registration) {
+        void registration.update();
+      }
     },
   });
 }

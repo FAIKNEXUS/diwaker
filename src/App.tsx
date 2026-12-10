@@ -31,21 +31,12 @@ function loadReadOnlyPortfolioContent(): PortfolioContent {
       };
 
       const preservedPhoto = parsed.identity?.photoUrl ?? null;
-      const hasCustomStory =
-        parsed.identity?.aboutStory &&
-        !parsed.identity.aboutStory.includes('[Editable Placeholder]');
 
       return {
         ...INITIAL_PORTFOLIO_CONTENT,
         identity: {
           ...INITIAL_PORTFOLIO_CONTENT.identity,
-          photoUrl: preservedPhoto,
-          ...(hasCustomStory
-            ? {
-                aboutStory: parsed.identity!.aboutStory!,
-                aboutStoryIsPlaceholder: false,
-              }
-            : {}),
+          photoUrl: INITIAL_PORTFOLIO_CONTENT.identity.photoUrl ?? preservedPhoto,
         },
       };
     }

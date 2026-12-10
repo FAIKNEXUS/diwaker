@@ -26,6 +26,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   const dragStartRef = useRef({ x: 0, y: 0, originX: 0, originY: 0, moved: false });
   const pinchStartRef = useRef<{ dist: number; scale: number } | null>(null);
   const backdropMouseDownRef = useRef(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   // Reset zoom/pan whenever opened
   useEffect(() => {
@@ -35,7 +36,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
     }
   }, [open]);
 
-  // Prevent background scrolling & listen for Escape key
+  // Prevent background scrolling & listen for Escape / +/- / wheel zoom
   useEffect(() => {
     if (!open) return;
 
@@ -56,10 +57,23 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
       }
     };
 
+    const stageEl = stageRef.current;
+    const handleNativeWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      setScale((prev) => {
+        const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(prev + delta).toFixed(2)));
+        if (next === 1) setOffset({ x: 0, y: 0 });
+        return next;
+      });
+    };
+
     window.addEventListener('keydown', handleKeyDown);
+    stageEl?.addEventListener('wheel', handleNativeWheel, { passive: false });
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      stageEl?.removeEventListener('wheel', handleNativeWheel);
     };
   }, [open, onClose]);
 
@@ -82,16 +96,6 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   const handleReset = () => {
     setScale(1);
     setOffset({ x: 0, y: 0 });
-  };
-
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.25 : -0.25;
-    setScale((prev) => {
-      const next = clampScale(+(prev + delta).toFixed(2));
-      if (next === 1) setOffset({ x: 0, y: 0 });
-      return next;
-    });
   };
 
   // Mouse drag panning when zoomed in
@@ -263,10 +267,10 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
 
       {/* Viewport Stage */}
       <div
+        ref={stageRef}
         className={`relative flex-1 flex items-center justify-center overflow-hidden p-4 sm:p-8 touch-none ${
           scale > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
         }`}
-        onWheel={handleWheel}
         onMouseDown={(e) => {
           if (e.target === e.currentTarget && scale <= 1) {
             backdropMouseDownRef.current = true;

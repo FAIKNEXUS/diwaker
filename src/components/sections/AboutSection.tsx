@@ -44,7 +44,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ identity, reducedMot
                       src={identity.photoUrl}
                       alt="Photograph of Diwaker"
                       referrerPolicy="no-referrer"
-                      className="max-h-[420px] w-auto max-w-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.015]"
+                      className="max-h-[440px] w-auto max-w-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.015]"
                     />
                     <span className="absolute top-5 right-5 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-black/75 border border-white/15 group-hover:border-[#00d4ff] rounded-lg transition-colors">
                       <Maximize2 className="w-3.5 h-3.5 text-[#00d4ff]" />
@@ -69,8 +69,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ identity, reducedMot
               ) : (
                 <div className="flex-1 flex flex-col justify-between p-6">
                   <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                    <span>Portrait Frame</span>
-                    <span className="text-[#a855f7]">Diwaker</span>
+                    <span>Portrait Frame · Placeholder</span>
+                    <span className="text-[#a855f7]">Awaiting Photo</span>
                   </div>
 
                   <div className="my-auto py-8 flex flex-col items-center text-center">
@@ -81,8 +81,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ identity, reducedMot
                       {identity.photoPlaceholderLabel}
                     </p>
                     <p className="mt-2 text-sm text-slate-400 max-w-xs leading-relaxed">
-                      Portrait space reserved for Diwaker’s photograph.
+                      Reserved for Diwaker’s real photograph. Once added, clicking the portrait opens the full-screen zoom viewer.
                     </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                    <span>Offline & APK Ready</span>
+                    <span className="font-mono text-[#00d4ff]">Full-Screen Zoom Wired</span>
                   </div>
                 </div>
               )}

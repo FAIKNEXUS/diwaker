@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:capacitor": "vite build --mode capacitor",
     "preview": "vite preview",
-    "android:sync": "npm run build && npx cap sync android",
+    "android:sync": "npm run build:capacitor && npx cap sync android",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
