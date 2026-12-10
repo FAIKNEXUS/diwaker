@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0b1530" />
+      <stop offset="55%" stop-color="#060813" />
+      <stop offset="100%" stop-color="#030306" />
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f7ff" />
+      <stop offset="40%" stop-color="#00d4ff" />
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cyanViolet" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00d4ff" />
+      <stop offset="52%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="violetCyan" x1="448" y1="80" x2="80" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="55%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#00d4ff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bgGlow)" />
+  <circle cx="256" cy="256" r="196" fill="url(#coreGlow)" opacity="0.22" />
+
+  <!-- Outer Reactor Azimuth Ring -->
+  <circle cx="256" cy="256" r="176" stroke="url(#cyanViolet)" stroke-width="8" stroke-opacity="0.88" />
+  <circle cx="256" cy="256" r="154" stroke="#00d4ff" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="14 10" />
+
+  <!-- Tilted Gimbal Containment Ellipses -->
+  <ellipse cx="256" cy="256" rx="188" ry="86" transform="rotate(-28 256 256)" stroke="url(#cyanViolet)" stroke-width="5" stroke-opacity="0.72" />
+  <ellipse cx="256" cy="256" rx="188" ry="86" transform="rotate(28 256 256)" stroke="url(#violetCyan)" stroke-width="5" stroke-opacity="0.72" />
+
+  <!-- Hexagonal Stator Frame -->
+  <polygon points="256,124 370,190 370,322 256,388 142,322 142,190" fill="#070b18" fill-opacity="0.85" stroke="url(#cyanViolet)" stroke-width="6" />
+
+  <!-- Stylized DIWAKER 'D' Core Monogram -->
+  <path d="M210 184 H256 C302 184 334 214 334 256 C334 298 302 328 256 328 H210 V184 Z" stroke="#e0f7ff" stroke-width="18" stroke-linejoin="round" />
+  <path d="M232 216 H254 C282 216 300 232 300 256 C300 280 282 296 254 296 H232 V216 Z" fill="url(#cyanViolet)" fill-opacity="0.32" />
+
+  <!-- Central Energy Pulse Bolt / Core Node -->
+  <circle cx="256" cy="256" r="18" fill="#00d4ff" />
+  <circle cx="256" cy="256" r="8" fill="#ffffff" />
+
+  <!-- Stator Nodes -->
+  <circle cx="256" cy="80" r="8" fill="#00d4ff" />
+  <circle cx="256" cy="432" r="8" fill="#a855f7" />
+  <circle cx="80" cy="256" r="7" fill="#00d4ff" />
+  <circle cx="432" cy="256" r="7" fill="#a855f7" />
+</svg>

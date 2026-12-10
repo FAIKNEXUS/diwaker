@@ -1,0 +1,6 @@
+{
+  "name": "DIWAKER — BEYOND LIMITS",
+  "description": "Futuristic 3D personal portfolio and digital identity for Diwaker, an Electrical and Electronics Engineering (EEE) diploma student.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
